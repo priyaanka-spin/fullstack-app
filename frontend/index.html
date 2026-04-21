@@ -1,0 +1,13 @@
+<h1>Frontend</h1>
+<button onclick="loadData()">Get Data</button>
+<p id="output"></p>
+
+<script>
+function loadData() {
+  fetch("http://localhost:5005/api")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("output").innerText = data.message;
+    });
+}
+</script>
